@@ -118,7 +118,7 @@
   .hero-grid { display: grid; gap: 3rem; align-items: center; }
   .stack { display: grid; gap: 1.15rem; }
   .greet { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; color: var(--on-maroon-soft); font-size: .95rem; }
-  .greet [lang="ta"] { font-size: 1.7rem; font-weight: 600; color: var(--gold-bright); }
+  .greet .hello { font-family: var(--display); font-size: 1.75rem; color: var(--gold-bright); }
   .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.1rem); line-height: 1.08; max-width: 14ch; }
   .lede { font-size: 1.15rem; max-width: 34rem; color: var(--on-maroon-soft); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: .5rem; }
@@ -130,7 +130,6 @@
   /* gold-on-maroon medallions for the small pictures */
   .ico { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--maroon); color: var(--gold-bright); box-shadow: 0 0 0 3px var(--panel), 0 0 0 4px var(--leaf-edge); }
   .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ico[lang="ta"] { font-size: 1.45rem; font-weight: 600; line-height: 1; }
 
   /* sections whose content runs the full width under the title */
   @media (min-width: 880px) { .sec-grid.full { grid-template-columns: minmax(0, 1fr); } .sec-grid.full .sec-head { position: static; } }
@@ -197,8 +196,7 @@
   section { padding-block: clamp(3.2rem, 8vw, 5.8rem); }
   .sec-grid { display: grid; gap: 1.5rem 4rem; }
   .sec-head { display: grid; gap: .4rem; align-content: start; }
-  .tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; color: var(--muted); font-size: .92rem; }
-  .tag [lang="ta"] { font-size: 1.35rem; font-weight: 600; color: var(--gold); }
+  .tag { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
   .ornament { display: flex; align-items: center; gap: .6rem; color: var(--gold); width: 9rem; margin-top: .6rem; }
   .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
   .ornament span { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
@@ -253,7 +251,6 @@
   .leaf::after { right: 13px; }
   .n { display: flex; flex-direction: column; align-items: center; line-height: 1; color: var(--accent); }
   .n b { font-family: var(--display); font-weight: 400; font-size: 1.9rem; }
-  .n small { margin-top: .3rem; font-size: .85rem; color: var(--muted); }
   .leaf h3 { margin: 0 0 .15rem; font-size: 1.08rem; font-weight: 600; }
   .leaf p { color: var(--ink); }
 
@@ -368,7 +365,7 @@
   <section class="hero on-maroon" id="welcome">
     <div class="wrap hero-grid">
       <div class="stack">
-        <p class="greet"><span lang="ta">வணக்கம்</span> Vanakkam, a Tamil welcome</p>
+        <p class="greet"><span class="hello">Vanakkam</span> a Tamil welcome</p>
         <h1>Is there a palm leaf waiting for you?</h1>
         <p class="lede">I'm Dhanalakshmi, Dhana for short, from Thanjavur in Tamil Nadu. I help people around the world find their way to an online palm leaf reading with the Nadi libraries of South India, live over Zoom, from home.</p>
         <div class="hero-actions">
@@ -398,7 +395,7 @@
   <section id="tradition">
     <div class="wrap sec-grid full">
       <div class="sec-head">
-        <p class="tag"><span lang="ta">நாடி</span> Nadi, the tradition</p>
+        <p class="tag">The Nadi tradition</p>
         <h2>Leaves written by the sages</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
       </div>
@@ -416,7 +413,7 @@
             <p>The leaves are kept in palm leaf libraries in Tamil Nadu, cared for by families of readers who have passed the skill down through many generations.</p>
           </li>
           <li>
-            <span class="ico" lang="ta" aria-hidden="true">அ</span>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1V19c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 6.5V20"/></svg></span>
             <h3>Read in ancient Tamil</h3>
             <p>They are written in old, poetic Tamil. The reader and the translator decode it together with you. Even names are found slowly, from their sounds.</p>
           </li>
@@ -428,7 +425,7 @@
   <section class="about" id="about">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <p class="tag"><span lang="ta">தஞ்சாவூர்</span> Thanjavur, Tamil Nadu</p>
+        <p class="tag">Thanjavur · Tamil Nadu</p>
         <h2>About me</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
       </div>
@@ -444,7 +441,7 @@
   <section class="band" id="how">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <p class="tag"><span lang="ta">ஓலைச்சுவடி</span> Olaichuvadi, a palm leaf manuscript</p>
+        <p class="tag">Six steps, from home</p>
         <h2>How a reading works</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
         <svg class="bundle-art" viewBox="0 22 240 122" role="img" aria-label="Drawing of a bundle of palm leaf manuscripts between two wooden boards, tied with a red string, with one open leaf in front">
@@ -469,27 +466,27 @@
       <div class="sec-body">
         <ol class="bundle">
           <li class="leaf">
-            <div class="n" aria-hidden="true"><b>1</b><small lang="ta">௧</small></div>
+            <div class="n" aria-hidden="true"><b>1</b></div>
             <div><h3>Book online</h3><p>You book on mypalmleaf.com, at the same price as everyone else.</p></div>
           </li>
           <li class="leaf">
-            <div class="n" aria-hidden="true"><b>2</b><small lang="ta">௨</small></div>
+            <div class="n" aria-hidden="true"><b>2</b></div>
             <div><h3>Send your thumbprint</h3><p>An email shows you how to take it. It helps the library find your leaf.</p></div>
           </li>
           <li class="leaf">
-            <div class="n" aria-hidden="true"><b>3</b><small lang="ta">௩</small></div>
+            <div class="n" aria-hidden="true"><b>3</b></div>
             <div><h3>Choose your date</h3><p>Usually 1 to 3 weeks after your thumbprint arrives, you pick a time that suits you.</p></div>
           </li>
           <li class="leaf">
-            <div class="n" aria-hidden="true"><b>4</b><small lang="ta">௪</small></div>
+            <div class="n" aria-hidden="true"><b>4</b></div>
             <div><h3>The search for your leaf</h3><p>Live on Zoom, the reader asks you simple yes/no questions to find the leaf that matches you.</p></div>
           </li>
           <li class="leaf">
-            <div class="n" aria-hidden="true"><b>5</b><small lang="ta">௫</small></div>
+            <div class="n" aria-hidden="true"><b>5</b></div>
             <div><h3>Your reading</h3><p>The reader reads your leaf aloud in ancient Tamil, and a translator puts it into English for you, live.</p></div>
           </li>
           <li class="leaf">
-            <div class="n" aria-hidden="true"><b>6</b><small lang="ta">௬</small></div>
+            <div class="n" aria-hidden="true"><b>6</b></div>
             <div><h3>Yours to watch again</h3><p>Within about a week, the full video recording of your reading appears in your personal client area. Watch it as often as you like, and download it from a computer to keep.</p></div>
           </li>
         </ol>
@@ -500,7 +497,7 @@
   <section id="receive">
     <div class="wrap sec-grid full">
       <div class="sec-head">
-        <p class="tag"><span lang="ta">உங்களுக்கு</span> For you</p>
+        <p class="tag">After your booking</p>
         <h2>What you receive</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
       </div>
@@ -544,7 +541,7 @@
   <section id="questions">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <p class="tag"><span lang="ta">கேள்விகள்</span> Before you book</p>
+        <p class="tag">Before you book</p>
         <h2>Questions</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
       </div>
