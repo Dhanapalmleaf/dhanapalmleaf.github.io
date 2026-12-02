@@ -20,9 +20,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600&family=Marcellus&display=swap">
 <style>
   html, body { margin: 0; }
-  /* Layout: a temple-arch photo opens the page; on wide screens each section puts its title on the left
-     and its words on the right; the reading steps are a bundle of palm leaves; booking is one kumkum-red band. */
-  /* One light look on purpose: the lotus page is the same in every browser and phone setting. */
+  /* Layout: temple silk. The welcome and the booking are deep kumkum maroon with gold, edged by a
+     silk-saree temple border; the reading in between sits on lotus pink. On wide screens each section
+     puts its title on the left and its words on the right; the steps are a bundle of palm leaves. */
+  /* One light look on purpose: the page is the same in every browser and phone setting. */
   :root {
     --bg: #FBEEEE;          /* lotus pink */
     --band: #F5E0E1;        /* deeper lotus, for the palm leaf band */
@@ -31,12 +32,19 @@
     --muted: #5C5546;
     --rule: #EED6D7;
     --accent: #9E2230;      /* kumkum red */
-    --on-accent: #FFFFFF;
-    --on-accent-soft: #F9E1E3;
-    --gold: #A2721C;        /* Tanjore gold leaf */
+    --maroon: #7A1426;      /* silk maroon */
+    --maroon-deep: #5A0E1C;
+    --on-maroon: #FFF6EC;
+    --on-maroon-soft: #F3D7D9;
+    --gold: #A2721C;        /* Tanjore gold leaf, on light grounds */
+    --gold-bright: #E8C26A; /* zari gold, on maroon */
     --leaf: #EEDFBC;        /* dried palm leaf */
+    --leaf-2: #E6D3A6;
     --leaf-edge: #CDB98A;
     --leaf-line: rgba(120, 90, 30, .13);
+    --wood: #8A5A2B;
+    --wood-2: #A06A35;
+    --script: #6B4A1E;
     --shadow: rgba(110, 40, 50, .18);
     --display: "Marcellus", "Cormorant Garamond", Georgia, serif;
     --body: "Hind Madurai", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -58,64 +66,106 @@
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
-  h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); line-height: 1.2; }
+  h2 { font-size: clamp(1.75rem, 4.5vw, 2.4rem); line-height: 1.2; }
   p { margin: 0; }
   a { color: var(--accent); }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
-  /* Top bar */
-  .top { border-bottom: 1px solid var(--rule); }
-  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem; }
-  .wordmark { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--display); font-size: 1.2rem; color: var(--ink); text-decoration: none; }
-  .mark { width: 30px; height: 23px; flex: none; fill: var(--accent); }
-  .top-link { font-weight: 500; font-size: .95rem; text-decoration: none; }
-  .top-link:hover { text-decoration: underline; }
-
-  /* Sections */
-  section { padding-block: clamp(3rem, 8vw, 5.5rem); }
-  .stack { display: grid; gap: 1.1rem; }
-  .eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-  .ornament { display: flex; align-items: center; gap: .6rem; color: var(--gold); width: 9rem; }
-  .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
-  .ornament span { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
-
-  .sec-grid { display: grid; gap: 1.4rem 4rem; }
-  .sec-head { display: grid; gap: .35rem; align-content: start; }
-  .sec-head .ornament { margin-top: .7rem; }
-  .sec-body { display: grid; gap: 1.1rem; min-width: 0; max-width: 42rem; }
-  @media (min-width: 880px) {
-    .sec-grid { grid-template-columns: 15rem minmax(0, 1fr); }
-    .sec-head { position: sticky; top: 2rem; align-self: start; }
-  }
-
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     justify-self: start;
-    min-height: 3.1rem; padding: .7rem 1.7rem;
-    background: var(--accent); color: var(--on-accent);
-    font-weight: 600; font-size: 1.05rem; text-decoration: none;
+    min-height: 3.2rem; padding: .7rem 1.8rem;
+    background: var(--accent); color: #FFFFFF;
+    font-weight: 600; font-size: 1.07rem; text-decoration: none;
     border-radius: 999px;
     box-shadow: 0 6px 16px var(--shadow);
   }
   .btn:hover { filter: brightness(1.08); }
+  /* on maroon the button is zari gold */
+  .on-maroon .btn { background: var(--gold-bright); color: var(--maroon-deep); box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+  .on-maroon a:focus-visible, .on-maroon button:focus-visible { outline-color: var(--on-maroon); }
 
-  /* Welcome: words on the left, the Big Temple in an arch on the right */
-  .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 5.5rem); overflow: hidden; }
-  .hero-grid { display: grid; gap: 2.8rem; align-items: center; }
-  .greet { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; color: var(--muted); font-size: .95rem; }
-  .greet [lang="ta"] { font-size: 1.6rem; font-weight: 600; color: var(--accent); }
-  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); line-height: 1.1; max-width: 15ch; }
-  .lede { font-size: 1.15rem; max-width: 34rem; }
-  .hero .btn { margin-top: .4rem; }
+  /* Silk-saree temple border: a row of small gold gopurams on a zari line */
+  .silk { height: 20px; background-color: var(--maroon); background-repeat: repeat-x; background-size: 28px 16px; }
+  .silk-up {
+    background-position: left bottom;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M1 16 L14 3 L27 16Z' fill='%23E8C26A'/%3E%3Ccircle cx='14' cy='12' r='1.8' fill='%237A1426'/%3E%3C/svg%3E");
+    border-bottom: 4px solid var(--gold-bright);
+  }
+  .silk-down {
+    background-position: left top;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M1 0 L14 13 L27 0Z' fill='%23E8C26A'/%3E%3Ccircle cx='14' cy='4' r='1.8' fill='%237A1426'/%3E%3C/svg%3E");
+    border-top: 4px solid var(--gold-bright);
+  }
 
-  .arch-fig { position: relative; margin: 0; justify-self: center; width: min(100%, 340px); display: grid; gap: .8rem; }
-  /* kolam dots behind the arch, like the rice-flour dots drawn at a Tamil doorstep */
+  /* Top bar, part of the maroon welcome */
+  .top { background: var(--maroon); border-bottom: 1px solid rgba(232, 194, 106, .22); }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem; }
+  .wordmark { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--display); font-size: 1.2rem; color: var(--on-maroon); text-decoration: none; }
+  .mark { width: 30px; height: 23px; flex: none; fill: var(--gold-bright); }
+  .top-link { font-weight: 500; font-size: .95rem; text-decoration: none; color: var(--gold-bright); }
+  .top-link:hover { text-decoration: underline; }
+
+  /* Welcome: words on the left, the Big Temple in a gold arch on the right */
+  .hero {
+    color: var(--on-maroon);
+    background:
+      radial-gradient(90% 80% at 82% 30%, rgba(158, 34, 48, .9) 0%, rgba(158, 34, 48, 0) 70%),
+      linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 5rem);
+    overflow: hidden;
+  }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  .stack { display: grid; gap: 1.15rem; }
+  .greet { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; color: var(--on-maroon-soft); font-size: .95rem; }
+  .greet [lang="ta"] { font-size: 1.7rem; font-weight: 600; color: var(--gold-bright); }
+  .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.1rem); line-height: 1.08; max-width: 14ch; }
+  .lede { font-size: 1.15rem; max-width: 34rem; color: var(--on-maroon-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: .5rem; }
+  .ghost { color: var(--gold-bright); font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(232, 194, 106, .45); padding-bottom: 2px; }
+  .ghost:hover { border-bottom-color: var(--gold-bright); }
+  .proof { color: var(--on-maroon-soft); font-size: .98rem; padding-top: .9rem; border-top: 1px solid rgba(232, 194, 106, .25); max-width: 34rem; }
+  .proof b { font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--gold-bright); }
+
+  /* gold-on-maroon medallions for the small pictures */
+  .ico { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--maroon); color: var(--gold-bright); box-shadow: 0 0 0 3px var(--panel), 0 0 0 4px var(--leaf-edge); }
+  .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ico[lang="ta"] { font-size: 1.45rem; font-weight: 600; line-height: 1; }
+
+  /* sections whose content runs the full width under the title */
+  @media (min-width: 880px) { .sec-grid.full { grid-template-columns: minmax(0, 1fr); } .sec-grid.full .sec-head { position: static; } }
+  .cards { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.1rem; }
+  .cards li {
+    display: grid; gap: .6rem; align-content: start;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 18px;
+    padding: 1.4rem 1.4rem 1.5rem;
+    box-shadow: 0 8px 22px rgba(110, 40, 50, .07);
+  }
+  .cards h3 { margin: .3rem 0 0; font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
+  .cards p { color: var(--muted); }
+  .intro { font-size: 1.12rem; max-width: 42rem; }
+
+  /* What you receive: the live reading leads, four things follow */
+  .receive { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  @media (min-width: 880px) {
+    .receive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .receive .lead-card { grid-column: span 2; }
+  }
+  .receive .lead-card { background: var(--maroon); border-color: var(--maroon); }
+  .receive .lead-card h3 { color: var(--on-maroon); font-size: 1.55rem; }
+  .receive .lead-card p { color: var(--on-maroon-soft); }
+  .receive .lead-card .ico { background: var(--gold-bright); color: var(--maroon-deep); box-shadow: none; }
+  .when { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .lead-card .when { color: var(--gold-bright); }
+
+  .arch-fig { position: relative; margin: 0; justify-self: center; width: min(100%, 330px); display: grid; gap: 1rem; }
+  /* kolam dots, like the rice-flour dots drawn at a Tamil doorstep */
   .arch-fig::before {
     content: ""; position: absolute; z-index: 0;
-    right: -30px; top: -16px; width: 58%; height: 46%;
-    background-image: radial-gradient(circle, var(--gold) 1.6px, transparent 2.1px);
+    right: -34px; top: -18px; width: 60%; height: 48%;
+    background-image: radial-gradient(circle, var(--gold-bright) 1.7px, transparent 2.2px);
     background-size: 17px 17px;
-    opacity: .45;
+    opacity: .4;
   }
   .arch {
     position: relative; z-index: 1;
@@ -123,33 +173,65 @@
     border-radius: 50% 50% 16px 16px / 40% 40% 16px 16px;
     overflow: hidden;
     background: var(--leaf);
-    box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--leaf-edge), 0 22px 44px var(--shadow);
+    box-shadow:
+      0 0 0 5px var(--gold-bright),
+      0 0 0 10px var(--maroon-deep),
+      0 0 0 11px rgba(232, 194, 106, .55),
+      0 26px 50px rgba(0, 0, 0, .35);
   }
   .arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
-  .arch-fig figcaption { position: relative; z-index: 1; font-size: .86rem; color: var(--muted); text-align: center; }
+  .arch-fig figcaption { position: relative; z-index: 1; font-size: .86rem; color: var(--on-maroon-soft); text-align: center; }
   @media (min-width: 880px) {
     .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 4rem; }
-    .arch-fig { width: min(100%, 400px); }
+    .arch-fig { width: min(100%, 390px); }
   }
 
   /* Three plain facts under the welcome */
-  .facts { background: var(--panel); border-block: 1px solid var(--rule); }
-  .facts ul { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 2.6rem; padding-block: 1.15rem; }
+  .facts { background: var(--panel); border-bottom: 1px solid var(--rule); }
+  .facts ul { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 2.8rem; padding-block: 1.2rem; }
   .facts li { display: flex; align-items: center; gap: .65rem; font-weight: 500; }
-  .facts li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+  .facts svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 600px) { .facts ul { flex-direction: column; align-items: flex-start; } }
 
-  /* About */
+  /* Sections */
+  section { padding-block: clamp(3.2rem, 8vw, 5.8rem); }
+  .sec-grid { display: grid; gap: 1.5rem 4rem; }
+  .sec-head { display: grid; gap: .4rem; align-content: start; }
+  .tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; color: var(--muted); font-size: .92rem; }
+  .tag [lang="ta"] { font-size: 1.35rem; font-weight: 600; color: var(--gold); }
+  .ornament { display: flex; align-items: center; gap: .6rem; color: var(--gold); width: 9rem; margin-top: .6rem; }
+  .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+  .ornament span { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+  .sec-body { display: grid; gap: 1.15rem; min-width: 0; max-width: 42rem; }
+  @media (min-width: 880px) {
+    .sec-grid { grid-template-columns: 17rem minmax(0, 1fr); }
+    .sec-head { position: sticky; top: 2rem; align-self: start; }
+  }
+
+  /* About, on paper white */
+  .about { background: var(--panel); }
+  #questions { background: var(--band); }
   .pull {
-    margin: .5rem 0; padding: 0;
-    font-family: var(--display); font-size: clamp(1.4rem, 3.4vw, 1.85rem); line-height: 1.35;
+    margin: .6rem 0; padding: 1.4rem 1.5rem 1.5rem;
+    background: var(--bg); border: 1px solid var(--rule); border-radius: 18px;
+    font-family: var(--display); font-size: clamp(1.35rem, 3.3vw, 1.75rem); line-height: 1.38;
     color: var(--accent); text-wrap: balance;
+    box-shadow: 0 10px 28px rgba(110, 40, 50, .08);
   }
   .pull::before { content: "\201C"; display: block; height: .55em; font-size: 2.6em; line-height: 1; color: var(--gold); }
 
   /* How a reading works: a bundle of leaves on a deeper band */
   .band { background: var(--band); }
-  .bundle { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .75rem; }
+  .bundle-art { width: min(100%, 260px); height: auto; margin-top: 1.4rem; }
+  .ba-wood { fill: var(--wood); }
+  .ba-wood-2 { fill: var(--wood-2); }
+  .ba-leaf { fill: var(--leaf); stroke: var(--leaf-edge); }
+  .ba-leaf-2 { fill: var(--leaf-2); stroke: var(--leaf-edge); }
+  .ba-hole { fill: var(--band); stroke: var(--leaf-edge); }
+  .ba-knot { fill: var(--script); }
+  .ba-string { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  .ba-script { fill: none; stroke: var(--script); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 20 5 13 5 26 5; }
+  .bundle { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
   .leaf {
     position: relative;
     display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; align-items: start;
@@ -158,7 +240,7 @@
     background-image: repeating-linear-gradient(180deg, transparent 0 13px, var(--leaf-line) 13px 14px);
     border: 1px solid var(--leaf-edge);
     border-radius: 28px;
-    box-shadow: 0 2px 0 var(--leaf-edge);
+    box-shadow: 0 2px 0 var(--leaf-edge), 0 8px 18px rgba(120, 90, 30, .08);
   }
   .leaf:nth-child(odd) { transform: rotate(-.35deg); }
   .leaf:nth-child(even) { transform: rotate(.3deg); }
@@ -175,19 +257,23 @@
   .leaf h3 { margin: 0 0 .15rem; font-size: 1.08rem; font-weight: 600; }
   .leaf p { color: var(--ink); }
 
-  /* Questions */
-  .faq { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.8rem 2.6rem; }
-  .faq div { display: grid; gap: .35rem; align-content: start; }
-  .faq dt { font-family: var(--display); font-size: 1.25rem; line-height: 1.3; }
+  /* Questions: four small cards */
+  .faq { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .faq div {
+    display: grid; gap: .4rem; align-content: start;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 16px;
+    padding: 1.2rem 1.3rem 1.3rem;
+    box-shadow: 0 6px 18px rgba(110, 40, 50, .06);
+  }
+  .faq dt { font-family: var(--display); font-size: 1.22rem; line-height: 1.3; color: var(--accent); }
   .faq dd { margin: 0; color: var(--muted); }
 
-  /* Book: one kumkum-red band */
-  .book { background: var(--accent); color: var(--on-accent); }
+  /* Book: maroon again, under a silk border */
+  .book { background: var(--maroon); color: var(--on-maroon); }
   .book-grid { display: grid; gap: 2.4rem 4rem; align-items: center; }
   .book-text { display: grid; gap: 1.1rem; }
-  .book-text p { color: var(--on-accent-soft); max-width: 32rem; }
-  .book .btn { background: var(--panel); color: var(--accent); min-height: 3.4rem; font-size: 1.12rem; box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
-  .book a:focus-visible { outline-color: var(--on-accent); }
+  .book-text p { color: var(--on-maroon-soft); max-width: 32rem; }
+  .book .btn { min-height: 3.4rem; font-size: 1.12rem; }
   .book .note { font-size: .9rem; }
   /* the code card is cut like a ticket, with the same string holes as the leaves */
   .ticket {
@@ -196,11 +282,12 @@
     border-radius: 18px;
     padding: clamp(1.3rem, 4vw, 1.9rem) clamp(1.5rem, 4vw, 2.2rem);
     display: grid; gap: .9rem;
+    box-shadow: 0 0 0 1px rgba(232, 194, 106, .6), 0 18px 40px rgba(0, 0, 0, .25);
   }
   .ticket::before, .ticket::after {
     content: ""; position: absolute; top: 50%;
     width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
-    background: var(--accent);
+    background: var(--maroon);
   }
   .ticket::before { left: -11px; }
   .ticket::after { right: -11px; }
@@ -218,6 +305,7 @@
   .copy:hover { background: var(--bg); }
   .status { font-size: .9rem; color: var(--muted); }
   .ticket p { color: var(--muted); font-size: .95rem; }
+  .ticket .ticket-label { font-size: .8rem; }
   @media (min-width: 880px) {
     .book-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   }
@@ -240,13 +328,23 @@
     position: fixed; z-index: 20;
     right: max(16px, env(safe-area-inset-right, 0px));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 6px 20px rgba(38, 35, 31, .25);
+    box-shadow: 0 0 0 2px var(--gold-bright), 0 8px 22px rgba(38, 35, 31, .3);
     transition: opacity .2s ease, transform .2s ease, visibility .2s;
   }
   .float-book.is-hidden { opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none; }
   @media (max-width: 600px) {
     .float-book { left: max(16px, env(safe-area-inset-left, 0px)); justify-self: stretch; }
     body { padding-bottom: 5.5rem; }
+  }
+
+  /* One gentle rise as the welcome opens */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .stack > * { animation: rise .7s ease-out both; }
+    .hero .stack > :nth-child(2) { animation-delay: .08s; }
+    .hero .stack > :nth-child(3) { animation-delay: .16s; }
+    .hero .stack > :nth-child(4) { animation-delay: .24s; }
+    .arch-fig { animation: rise .9s ease-out .2s both; }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn:hover { filter: none; }
@@ -256,7 +354,7 @@
 </head>
 <body>
 
-<header class="top">
+<header class="top on-maroon">
   <div class="wrap top-row">
     <a class="wordmark" href="#welcome">
       <svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M16 1.5c3.3 3.8 3.3 11.2 0 16.5-3.3-5.3-3.3-12.7 0-16.5z"/><path d="M14.9 18.4C10.2 16.6 7.6 11.6 8 6.8c3.6 1.7 6.4 6.2 6.9 11.6z"/><path d="M17.1 18.4c4.7-1.8 7.3-6.8 6.9-11.6-3.6 1.7-6.4 6.2-6.9 11.6z"/><path d="M14.4 19.4C9 19.6 4.4 17.2 2.2 13c4.1-.7 9 1.3 12.2 6.4zM17.6 19.4c5.4.2 10-2.2 12.2-6.4-4.1-.7-9 1.3-12.2 6.4z"/><rect x="7" y="21" width="18" height="1.3" rx=".65"/></svg>
@@ -267,13 +365,17 @@
 </header>
 
 <main>
-  <section class="hero" id="welcome">
+  <section class="hero on-maroon" id="welcome">
     <div class="wrap hero-grid">
       <div class="stack">
         <p class="greet"><span lang="ta">வணக்கம்</span> Vanakkam, a Tamil welcome</p>
         <h1>Is there a palm leaf waiting for you?</h1>
         <p class="lede">I'm Dhanalakshmi, Dhana for short, from Thanjavur in Tamil Nadu. I help people around the world find their way to an online palm leaf reading with the Nadi libraries of South India, live over Zoom, from home.</p>
-        <a class="btn" href="https://mypalmleaf.com/prices/find-your-palm-leaf-and-read-the-general-chapter/?mpl=dhana" rel="noopener">Book your reading</a>
+        <div class="hero-actions">
+          <a class="btn" href="https://mypalmleaf.com/prices/find-your-palm-leaf-and-read-the-general-chapter/?mpl=dhana" rel="noopener">Book your reading</a>
+          <a class="ghost" href="#how">See how it works</a>
+        </div>
+        <p class="proof">mypalmleaf has done <b>6,000+</b> readings for people in <b>70+</b> countries.</p>
       </div>
       <figure class="arch-fig">
         <div class="arch">
@@ -283,19 +385,50 @@
       </figure>
     </div>
   </section>
+  <div class="silk silk-up" aria-hidden="true"></div>
 
   <div class="facts">
     <ul class="wrap">
-      <li>Live on Zoom, from home</li>
-      <li>Read in Tamil, translated live into English</li>
-      <li>A recording to keep</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>Live on Zoom, from home</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h10v7.5H8l-3.5 3v-3H3z"/><path d="M13 9h8v7.5h-1.5v3l-3.5-3H11v-2"/></svg>Read in Tamil, translated live into English</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>A recording to keep</li>
     </ul>
   </div>
+
+  <section id="tradition">
+    <div class="wrap sec-grid full">
+      <div class="sec-head">
+        <p class="tag"><span lang="ta">நாடி</span> Nadi, the tradition</p>
+        <h2>Leaves written by the sages</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="sec-body" style="max-width: none">
+        <p class="intro">Nadi palm leaf reading is one of the oldest traditions of Tamil Nadu. The leaves are not about palms or hands at all. They are old manuscripts, and some of them, the tradition says, were written for one person each.</p>
+        <ul class="cards">
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4"/><path d="M7.5 12h3M12.5 12h4"/><circle cx="5.5" cy="12" r=".6"/><circle cx="18.5" cy="12" r=".6"/></svg></span>
+            <h3>Written long ago</h3>
+            <p>According to the tradition, the leaves were written thousands of years ago by the Rishis, sages such as Agastya, who could see the life paths of people across all ages.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M7 21v-8h10v8"/><path d="M5.5 13h13"/><path d="M8 13l1-3.5h6l1 3.5"/><path d="M9.8 9.5l.8-3h2.8l.8 3"/><path d="M11 6.5l.5-2.5h1l.5 2.5"/></svg></span>
+            <h3>Kept in Tamil Nadu</h3>
+            <p>The leaves are kept in palm leaf libraries in Tamil Nadu, cared for by families of readers who have passed the skill down through many generations.</p>
+          </li>
+          <li>
+            <span class="ico" lang="ta" aria-hidden="true">அ</span>
+            <h3>Read in ancient Tamil</h3>
+            <p>They are written in old, poetic Tamil. The reader and the translator decode it together with you. Even names are found slowly, from their sounds.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="about" id="about">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <p class="eyebrow">Thanjavur · Tamil Nadu</p>
+        <p class="tag"><span lang="ta">தஞ்சாவூர்</span> Thanjavur, Tamil Nadu</p>
         <h2>About me</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
       </div>
@@ -311,9 +444,27 @@
   <section class="band" id="how">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <p class="eyebrow">Six steps, from home</p>
+        <p class="tag"><span lang="ta">ஓலைச்சுவடி</span> Olaichuvadi, a palm leaf manuscript</p>
         <h2>How a reading works</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
+        <svg class="bundle-art" viewBox="0 22 240 122" role="img" aria-label="Drawing of a bundle of palm leaf manuscripts between two wooden boards, tied with a red string, with one open leaf in front">
+          <rect class="ba-wood" x="12" y="92" width="216" height="15" rx="7.5"/>
+          <rect class="ba-leaf-2" x="16" y="82" width="208" height="10" rx="5"/>
+          <rect class="ba-leaf" x="13" y="73" width="213" height="10" rx="5"/>
+          <rect class="ba-leaf-2" x="17" y="64" width="206" height="10" rx="5"/>
+          <rect class="ba-wood-2" x="10" y="50" width="220" height="15" rx="7.5"/>
+          <path class="ba-string" d="M70 57V100M170 57V100"/>
+          <path class="ba-string" d="M170 52C175 31 204 25 214 39C222 51 207 61 196 50"/>
+          <path class="ba-string" d="M70 52C66 36 50 30 40 38"/>
+          <circle class="ba-knot" cx="70" cy="57" r="3.2"/>
+          <circle class="ba-knot" cx="170" cy="57" r="3.2"/>
+          <circle class="ba-knot" cx="39" cy="39" r="2.6"/>
+          <rect class="ba-leaf" x="22" y="114" width="196" height="26" rx="13"/>
+          <circle class="ba-hole" cx="60" cy="127" r="3"/>
+          <circle class="ba-hole" cx="180" cy="127" r="3"/>
+          <path class="ba-script" d="M73 123q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0"/>
+          <path class="ba-script" d="M73 132q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0" style="stroke-dasharray: 14 5 24 5 18 5"/>
+        </svg>
       </div>
       <div class="sec-body">
         <ol class="bundle">
@@ -339,9 +490,53 @@
           </li>
           <li class="leaf">
             <div class="n" aria-hidden="true"><b>6</b><small lang="ta">௬</small></div>
-            <div><h3>Yours to watch again</h3><p>Within about a week, the full video recording of your reading appears in your personal client area. Watch it as often as you like, and download it from a computer to keep. A photo of your own palm leaf follows within about two weeks.</p></div>
+            <div><h3>Yours to watch again</h3><p>Within about a week, the full video recording of your reading appears in your personal client area. Watch it as often as you like, and download it from a computer to keep.</p></div>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="receive">
+    <div class="wrap sec-grid full">
+      <div class="sec-head">
+        <p class="tag"><span lang="ta">உங்களுக்கு</span> For you</p>
+        <h2>What you receive</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="sec-body" style="max-width: none">
+        <ul class="cards receive">
+          <li class="lead-card">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg></span>
+            <p class="when">On the day</p>
+            <h3>Your live reading</h3>
+            <p>On Zoom, from home. First the reader searches for your leaf with you. Then he reads your general chapter and Chapter 14, about karma and remedies, and a translator puts it into English for you as it is read.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg></span>
+            <p class="when">Within about a week</p>
+            <h3>The video recording</h3>
+            <p>Your whole reading, to watch again as often as you like.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>
+            <p class="when">Usually within a few working days</p>
+            <h3>A written summary</h3>
+            <p>The main points of your reading, to read again in your own time.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14.5c0 2.8 3.6 4.8 8 4.8s8-2 8-4.8z"/><path d="M12 12.5c-1.7-1.7-1.7-4.2 0-7.5 1.7 3.3 1.7 5.8 0 7.5z"/></svg></span>
+            <p class="when">Within about a week</p>
+            <h3>Your remedies</h3>
+            <p>A document with the remedies from your leaf, such as prayers and ceremonies.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19C5 10 12 5 20.5 4.5 20 13 15 19 6 19.5"/><path d="M4 21c3.5-5.5 7.5-8.5 12-10.5"/></svg></span>
+            <p class="when">Within about two weeks</p>
+            <h3>A photo of your leaf</h3>
+            <p>A picture of your own palm leaf, the one that was read for you.</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -349,7 +544,7 @@
   <section id="questions">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <p class="eyebrow">Before you book</p>
+        <p class="tag"><span lang="ta">கேள்விகள்</span> Before you book</p>
         <h2>Questions</h2>
         <div class="ornament" aria-hidden="true"><span></span></div>
       </div>
@@ -368,6 +563,14 @@
             <dd>No. The reading happens online over Zoom, wherever you live.</dd>
           </div>
           <div>
+            <dt>How long does the reading take?</dt>
+            <dd>Keep 2 to 4 hours free on the day. First comes the search for your leaf, then the reading itself.</dd>
+          </div>
+          <div>
+            <dt>Can I have it in another language?</dt>
+            <dd>Yes. Besides English, readings are held with a moderator in Spanish, French, Italian, Portuguese, Russian, Polish, Japanese, Chinese and Estonian.</dd>
+          </div>
+          <div>
             <dt>Does booking through this page cost more?</dt>
             <dd>No. It's the same price as on mypalmleaf.com.</dd>
           </div>
@@ -376,7 +579,8 @@
     </div>
   </section>
 
-  <section class="book" id="book">
+  <div class="silk silk-down" aria-hidden="true"></div>
+  <section class="book on-maroon" id="book">
     <div class="wrap book-grid">
       <div class="book-text">
         <h2>Book your reading</h2>
